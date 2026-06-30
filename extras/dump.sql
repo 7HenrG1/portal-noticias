@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS portal_viagens CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE portal_viagens;
+
+-- Tabela de Usuários
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de Notícias
+CREATE TABLE IF NOT EXISTS noticias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    noticia TEXT NOT NULL,
+    imagem VARCHAR(255) NULL,
+    data DATETIME DEFAULT CURRENT_TIMESTAMP,
+    autor INT NOT NULL,
+    FOREIGN KEY (autor) REFERENCES usuarios(id) ON DELETE CASCADE
+);
